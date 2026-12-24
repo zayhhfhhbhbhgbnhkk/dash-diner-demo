@@ -113,6 +113,47 @@ footer b{color:var(--cream);text-transform:uppercase;letter-spacing:.5px}
 .srow .price{font-size:26px}
 .feats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .feats span{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:7px 12px;font-size:12.5px;font-weight:800;color:var(--mut)}
+
+/* Checkout + orders */
+.fld{margin:13px 0}.fld label{display:block;font-weight:900;font-size:13.5px;margin-bottom:7px;color:var(--cream)}
+.fld label small{color:var(--mut);font-weight:700}
+.fld input,.fld textarea{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;color:var(--cream);font-size:16px;outline:none}
+.fld input:focus,.fld textarea:focus{border-color:var(--yel)}
+.fld textarea{min-height:76px;resize:vertical}
+.locbtn{width:100%;background:var(--card);border:1.5px dashed var(--yel);color:var(--yel);border-radius:14px;padding:14px;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;gap:9px}
+.locbtn svg{width:20px;height:20px}.locbtn.ok{border-style:solid;border-color:var(--green);color:var(--green)}
+.locmsg{font-size:13px;color:var(--mut);line-height:1.5;margin-top:7px}.locmsg a{color:var(--yel);font-weight:800}
+.warn{background:rgba(230,57,43,.13);border:1.5px solid rgba(230,57,43,.55);color:#ffd9d4;border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.55;margin:15px 0;font-weight:700}
+.backbtn{background:none;border:0;color:var(--yel);font-weight:900;font-size:15px;padding:4px 0 10px}
+.osum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;line-height:1.65;font-size:14.5px}
+.osum .r2{display:flex;justify-content:space-between;gap:12px}.osum .tt{border-top:1px solid rgba(255,255,255,.1);margin-top:9px;padding-top:9px;font-weight:900}.osum .tt span:last-child{color:var(--yel)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:16px;font-size:12.5px;font-weight:900;letter-spacing:.4px;text-transform:uppercase}
+.pill.Pending{background:rgba(255,194,28,.16);color:var(--yel);border:1.5px solid var(--yel)}
+.pill.Approved{background:rgba(37,211,102,.14);color:var(--green);border:1.5px solid var(--green)}
+.pill.Processing{background:rgba(255,122,26,.15);color:#ffa04d;border:1.5px solid #ff7a1a}
+.pill.Delivered{background:var(--green);color:#052b15;border:1.5px solid var(--green)}
+.steps{display:flex;align-items:center;margin:16px 2px 6px}
+.step{flex:1;text-align:center;position:relative}
+.step .dot{width:26px;height:26px;border-radius:50%;margin:0 auto;background:var(--card);border:2.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:transparent;position:relative;z-index:2}
+.step .dot svg{width:14px;height:14px}
+.step small{display:block;margin-top:6px;font-size:10.5px;font-weight:900;color:var(--mut);text-transform:uppercase;letter-spacing:.3px}
+.step:before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:var(--line);z-index:1}
+.step:first-child:before{display:none}
+.step.done .dot{background:var(--green);border-color:var(--green);color:#052b15}
+.step.done:before{background:var(--green)}
+.step.done small{color:var(--green)}
+.step.now .dot{border-color:var(--yel);background:rgba(255,194,28,.2);color:var(--yel)}
+.step.now small{color:var(--yel)}
+.ocard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0}
+.ocard .oh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ocard .oid{font-weight:900;font-size:16px}.ocard .otime{color:var(--mut);font-size:12.5px;margin-top:3px}
+.ocard .oi{color:var(--mut);font-size:14px;line-height:1.65;margin-top:10px}
+.ocard .ot{display:flex;justify-content:space-between;font-weight:900;margin-top:11px;padding-top:11px;border-top:1px solid rgba(255,255,255,.09)}
+.ocard .ot span:last-child{color:var(--yel)}
+.success{text-align:center;padding:8px 2px 4px}
+.success .ring2{width:82px;height:82px;border-radius:50%;margin:6px auto 16px;background:rgba(37,211,102,.15);border:3px solid var(--green);display:flex;align-items:center;justify-content:center;color:var(--green)}
+.success .ring2 svg{width:42px;height:42px}
+.success h3{font-size:25px}.success p{color:var(--mut);line-height:1.65;margin:11px 0;font-size:15px}
 @media(max-width:380px){h1{font-size:37px}.grid{gap:11px;padding:14px}.item img{height:108px}}
 </style></head><body>
 <div class="demo">Demo Website</div>
@@ -125,7 +166,7 @@ footer b{color:var(--cream);text-transform:uppercase;letter-spacing:.5px}
   <button class="cartbtn" onclick="openCart()" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 7H6"/></svg><span class="n" id="cartN">0</span></button>
  </div>
  <nav>
-  <a href="#home">Home</a><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#about">About</a><a href="#location">Location</a>
+  <a href="#home">Home</a><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#about">About</a><a href="#location">Location</a><a href="#" onclick="openHistory();return false">My Orders</a>
   <a class="order" href="#" onclick="openCart();return false">Order Now</a>
  </nav>
 </header>
@@ -189,7 +230,7 @@ footer b{color:var(--cream);text-transform:uppercase;letter-spacing:.5px}
 
 <div class="drawer" id="drawer" role="dialog" aria-label="Your cart">
  <div class="grab"></div>
- <div class="dhead"><h3>Your <span>Cart</span></h3><button class="x" onclick="closeAll()" aria-label="Close cart">&times;</button></div>
+ <div class="dhead"><h3 id="drawerTitle">Your <span>Cart</span></h3><button class="x" onclick="closeAll()" aria-label="Close cart">&times;</button></div>
  <div id="cartItems"></div>
  <div id="cartFoot"></div>
 </div>
@@ -258,14 +299,92 @@ function renderCart(){const items=cartList();
  const ask=items.some(i=>!i.price);
  $('cartFoot').innerHTML=`<div class="total"><span>Total</span><span>${money(cartTotal())}</span></div>
  <div class="note">${ask?'Items marked Ask Price are confirmed on WhatsApp. ':''}Delivery charges, if any, are confirmed by Dash Diner on WhatsApp.</div>
- <button class="bigbtn" onclick="checkout()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>Order on WhatsApp</button>`}
-function checkout(){const items=cartList();if(!items.length)return;
- const lines=items.map(i=>`- ${i.qty} x ${i.name}${i.price?' — '+money(i.price*i.qty):' (Ask Price)'}`).join('\n');
- const msg='Assalam o Alaikum Dash Diner, I want to order:\n'+lines+'\nTotal: '+money(cartTotal())+'\nName: \nAddress: ';
- toast('This is a demo website — opening WhatsApp order');
- setTimeout(()=>location.href='https://wa.me/923191714781?text='+encodeURIComponent(msg),700)}
-function openCart(){renderCart();$('shade').classList.add('on');$('drawer').classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){$('shade').classList.remove('on');$('drawer').classList.remove('on');$('modal').classList.remove('on');document.body.style.overflow=''}
+ <button class="bigbtn" onclick="showCheckout()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>Checkout</button>`}
+let liveLoc="",histTimer=null;
+const STATUSES=["Pending","Approved","Processing","Delivered"];
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function loadOrders(){try{return JSON.parse(localStorage.getItem("dash_orders")||"[]")}catch(e){return[]}}
+function saveOrders(o){localStorage.setItem("dash_orders",JSON.stringify(o))}
+function myOrderIds(){try{return JSON.parse(localStorage.getItem("dash_my_orders")||"[]")}catch(e){return[]}}
+function waSvg(){return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>'}
+function showCheckout(){const items=cartList();if(!items.length)return;
+ let cust={};try{cust=JSON.parse(localStorage.getItem("dash_customer")||"{}")}catch(e){}
+ $('drawerTitle').innerHTML='Check<span>out</span>';
+ const ask=items.some(i=>!i.price);
+ $('cartItems').innerHTML=`
+ <button class="backbtn" onclick="backToCart()">&larr; Back to Cart</button>
+ <div class="osum">${items.map(i=>`<div class="r2"><span>${i.qty} x ${esc(i.name)}</span><span>${i.price?money(i.price*i.qty):'Ask Price'}</span></div>`).join('')}
+ <div class="r2 tt"><span>Total</span><span>${money(cartTotal())}</span></div></div>
+ <div class="fld"><label>Your Name</label><input id="coName" autocomplete="name" placeholder="e.g. Ahmed Ali" value="${esc(cust.name||'')}"></div>
+ <div class="fld"><label>Your Mobile Number <small>(delivery rider will call on this number)</small></label><input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 03XX XXXXXXX" value="${esc(cust.phone||'')}"></div>
+ <div class="fld"><label>Delivery Address</label><textarea id="coAddress" autocomplete="street-address" placeholder="House / street / area, Sargodha">${esc(cust.address||'')}</textarea></div>
+ <div class="fld"><label>Live Location <small>(optional, helps the rider reach you fast)</small></label>
+ <button class="locbtn ${liveLoc?'ok':''}" id="locBtn" onclick="getLocation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>${liveLoc?'Live Location Added':'Add My Live Location'}</button>
+ <div class="locmsg" id="locMsg">${liveLoc?'Location added: <a href="'+liveLoc+'" target="_blank" rel="noopener">view on Google Maps</a>':'Tap the button and allow location. If it does not work, your address above is enough.'}</div></div>
+ <div class="warn">Please check your order, name, number and address carefully. Once the order is placed, it cannot be cancelled.</div>`;
+ $('cartFoot').innerHTML=`<button class="bigbtn" onclick="placeOrder()">${waSvg()}Place Order on WhatsApp</button>
+ <div class="note" style="text-align:center">${ask?'Items marked Ask Price are confirmed on WhatsApp. ':''}Delivery charges, if any, are confirmed by Dash Diner on WhatsApp.</div>`;
+ $('drawer').scrollTop=0}
+function backToCart(){$('drawerTitle').innerHTML='Your <span>Cart</span>';renderCart()}
+function getLocation(){const btn=$('locBtn'),msg=$('locMsg');
+ if(!navigator.geolocation){msg.textContent='Live location is not supported on this phone. Please write your full address above.';return}
+ btn.disabled=true;msg.textContent='Getting your live location... please allow location permission.';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const lat=pos.coords.latitude.toFixed(6),lng=pos.coords.longitude.toFixed(6);
+  liveLoc='https://www.google.com/maps?q='+lat+','+lng;
+  btn.disabled=false;btn.classList.add('ok');btn.lastChild.textContent='Live Location Added';
+  msg.innerHTML='Location added: <a href="'+liveLoc+'" target="_blank" rel="noopener">view on Google Maps</a>';
+  toast('Live location added');
+ },err=>{
+  btn.disabled=false;
+  msg.textContent='Location could not be added. No problem — please write your full address above and place the order.';
+ },{enableHighAccuracy:true,timeout:12000,maximumAge:0})}
+function placeOrder(){const items=cartList();if(!items.length)return;
+ const name=$('coName').value.trim(),phone=$('coPhone').value.trim(),address=$('coAddress').value.trim();
+ if(!name){toast('Please write your name');$('coName').focus();return}
+ if(phone.replace(/\D/g,'').length<10){toast('Please write your correct mobile number');$('coPhone').focus();return}
+ if(!address){toast('Please write your delivery address');$('coAddress').focus();return}
+ const order={id:'DD-'+Date.now().toString().slice(-8),items:items.map(i=>({name:i.name,price:i.price,qty:i.qty})),
+  total:cartTotal(),name,phone,address,location:liveLoc,status:'Pending',time:new Date().toISOString()};
+ const orders=loadOrders();orders.unshift(order);saveOrders(orders);
+ const mine=myOrderIds();mine.unshift(order.id);localStorage.setItem('dash_my_orders',JSON.stringify(mine));
+ localStorage.setItem('dash_customer',JSON.stringify({name,phone,address}));
+ const lines=order.items.map(i=>`- ${i.qty} x ${i.name}${i.price?' — '+money(i.price*i.qty):' (Ask Price)'}`).join('\n');
+ const msg='Assalam o Alaikum Dash Diner, I want to order:\nOrder ID: '+order.id+'\n'+lines+'\nTotal: '+money(order.total)+
+  '\nName: '+name+'\nMobile: '+phone+'\nAddress: '+address+(liveLoc?'\nLive Location: '+liveLoc:'');
+ const wa='https://wa.me/923191714781?text='+encodeURIComponent(msg);
+ window.open(wa,'_blank');
+ cart={};liveLoc='';syncCart();showSuccess(order,wa)}
+function stepsHtml(status){const idx=Math.max(0,STATUSES.indexOf(status));
+ return '<div class="steps">'+STATUSES.map((st,i)=>`<div class="step ${i<idx||status=='Delivered'?'done':i==idx?'now':''}"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><small>${st}</small></div>`).join('')+'</div>'}
+function showSuccess(order,wa){$('drawerTitle').innerHTML='Order <span>Placed</span>';
+ $('cartItems').innerHTML=`<div class="success"><div class="ring2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
+ <h3>Order Placed Successfully</h3>
+ <p>Order ID: <b>${esc(order.id)}</b><br>Your order has been placed and sent to Dash Diner on WhatsApp. It cannot be cancelled now.</p>
+ <span class="pill Pending">Pending</span>${stepsHtml('Pending')}
+ <p>Track your live order status anytime from <b>My Orders</b>.</p></div>`;
+ $('cartFoot').innerHTML=`<button class="bigbtn" onclick="window.open('${wa}','_blank')">${waSvg()}Send Order on WhatsApp Again</button>
+ <button class="bigbtn" style="margin-top:10px;background:var(--red);color:#fff" onclick="openHistory()">View My Orders</button>`;
+ $('drawer').scrollTop=0}
+function openHistory(){$('modal').classList.remove('on');
+ $('shade').classList.add('on');$('drawer').classList.add('on');document.body.style.overflow='hidden';
+ renderHistory(true);clearInterval(histTimer);histTimer=setInterval(renderHistory,3000)}
+function renderHistory(force){if(!$('drawer').classList.contains('on')){clearInterval(histTimer);return}
+ if(!force && $('drawerTitle').textContent.indexOf('Orders')<0)return;
+ $('drawerTitle').innerHTML='My <span>Orders</span>';
+ const mine=myOrderIds(),orders=loadOrders().filter(o=>mine.includes(o.id));
+ if(!orders.length){$('cartItems').innerHTML='<div class="empty"><b>No orders yet</b><br>Your orders will appear here with live status.</div>';
+  $('cartFoot').innerHTML='<button class="bigbtn" onclick="closeAll();document.getElementById(\'menu\').scrollIntoView({behavior:\'smooth\'})">Browse Menu</button>';return}
+ $('cartItems').innerHTML=orders.map(o=>`<div class="ocard">
+  <div class="oh"><div><div class="oid">Order ${esc(o.id)}</div><div class="otime">${new Date(o.time).toLocaleString()}</div></div>
+  <span class="pill ${esc(o.status)}">${esc(o.status)}</span></div>
+  ${stepsHtml(o.status)}
+  <div class="oi">${o.items.map(i=>`${i.qty} x ${esc(i.name)}`).join('<br>')}<br>Delivery to: ${esc(o.name)} — ${esc(o.phone)}<br>${esc(o.address)}${o.location?'<br><a href="'+esc(o.location)+'" target="_blank" rel="noopener" style="color:var(--yel);font-weight:800">Live location on Google Maps</a>':''}</div>
+  <div class="ot"><span>Total</span><span>${money(o.total)}</span></div></div>`).join('');
+ $('cartFoot').innerHTML='<div class="note" style="text-align:center">Live status updates automatically. Placed orders cannot be cancelled.</div>'}
+window.addEventListener('storage',e=>{if(e.key=='dash_orders')renderHistory()});
+function openCart(){$('drawerTitle').innerHTML='Your <span>Cart</span>';renderCart();$('shade').classList.add('on');$('drawer').classList.add('on');document.body.style.overflow='hidden'}
+function closeAll(){clearInterval(histTimer);$('shade').classList.remove('on');$('drawer').classList.remove('on');$('modal').classList.remove('on');document.body.style.overflow='';$('drawerTitle').innerHTML='Your <span>Cart</span>';renderCart()}
 function openItem(i){viewIdx=i;viewQty=1;const m=MENU[i];
  $('sheet').innerHTML=`<div class="ph"><img src="${IMG[m[4]]}" alt="${m[1]}"><span class="catlab">${m[0]}</span><button class="x" onclick="closeAll()" aria-label="Close">&times;</button></div>
  <div class="sbody"><h3>${m[1]}</h3><p class="desc">${m[2]}</p>
@@ -277,7 +396,7 @@ function openItem(i){viewIdx=i;viewQty=1;const m=MENU[i];
  $('shade').classList.add('on');$('modal').classList.add('on');document.body.style.overflow='hidden'}
 function vQty(d){viewQty=Math.max(1,viewQty+d);$('vQty').textContent=viewQty;const m=MENU[viewIdx];$('vTotal').textContent=m[3]?'• '+money(m[3]*viewQty):''}
 function addFromView(){const m=MENU[viewIdx];addItem(m[1],m[3]||0,m[4],viewQty);closeAll();openCart()}
-function orderNowView(){const m=MENU[viewIdx];addItem(m[1],m[3]||0,m[4],viewQty);checkout()}
+function orderNowView(){const m=MENU[viewIdx];addItem(m[1],m[3]||0,m[4],viewQty);closeAll();openCart();showCheckout()}
 $('modal').addEventListener('click',e=>{if(e.target.id=='modal')closeAll()});
 let toastT;function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',2600)}
 renderCats();render();syncCart();

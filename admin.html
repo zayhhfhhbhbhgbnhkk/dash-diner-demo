@@ -1,16 +1,84 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dash Diner — Admin</title>
-<style>body{font-family:system-ui;background:#120b08;color:#fff6e8;max-width:560px;margin:0 auto;padding:24px}
-input,button{width:100%;padding:14px;border-radius:12px;border:1px solid #4a3421;margin:8px 0;font-size:16px;background:#1f150f;color:#fff6e8}
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:#120b08;color:#fff6e8;max-width:640px;margin:0 auto;padding:22px 16px 40px}
+input,button,select{width:100%;padding:14px;border-radius:12px;border:1px solid #4a3421;margin:8px 0;font-size:16px;background:#1f150f;color:#fff6e8}
 button{background:#e6392b;color:#fff;font-weight:800;border:0;cursor:pointer}
-h1{font-size:26px}.note{color:#cbb99f;line-height:1.5}</style></head><body>
+h1{font-size:27px;margin:0 0 4px}h2{font-size:21px;margin:28px 0 6px}h2 span{color:#ff5a3c}
+.note{color:#cbb99f;line-height:1.55;font-size:14px}
+.counts{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.counts span{background:#24170f;border:1px solid #4a3421;border-radius:16px;padding:8px 14px;font-size:13px;font-weight:900}
+.ocard{background:#24170f;border:1px solid #4a3421;border-radius:18px;padding:17px;margin:14px 0}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.oid{font-weight:900;font-size:16.5px}.otime{color:#cbb99f;font-size:12.5px;margin-top:3px}
+.pill{display:inline-flex;padding:6px 13px;border-radius:16px;font-size:12px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;flex:0 0 auto}
+.pill.Pending{background:rgba(255,194,28,.16);color:#ffc21c;border:1.5px solid #ffc21c}
+.pill.Approved{background:rgba(37,211,102,.14);color:#25d366;border:1.5px solid #25d366}
+.pill.Processing{background:rgba(255,122,26,.15);color:#ffa04d;border:1.5px solid #ff7a1a}
+.pill.Delivered{background:#25d366;color:#052b15;border:1.5px solid #25d366}
+.oi{color:#e8dcc6;font-size:14.5px;line-height:1.7;margin-top:11px}
+.oi a{color:#ffc21c;font-weight:800}
+.ot{display:flex;justify-content:space-between;font-weight:900;margin-top:11px;padding-top:11px;border-top:1px solid rgba(255,255,255,.1)}
+.ot span:last-child{color:#ffc21c}
+.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.sbtns button{margin:0;padding:13px 6px;font-size:14.5px;background:#1f150f;border:1.5px solid #4a3421;color:#cbb99f}
+.sbtns button.on-Pending{background:#ffc21c;color:#241703;border-color:#ffc21c}
+.sbtns button.on-Approved,.sbtns button.on-Delivered{background:#25d366;color:#052b15;border-color:#25d366}
+.sbtns button.on-Processing{background:#ff7a1a;color:#2b1400;border-color:#ff7a1a}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.cbtns a{text-align:center;text-decoration:none;padding:13px 6px;border-radius:12px;font-weight:900;font-size:14.5px}
+.cbtns .call{background:#ffc21c;color:#241703}.cbtns .wa{background:#25d366;color:#052b15}
+.empty{text-align:center;color:#cbb99f;padding:34px 10px;line-height:1.6}
+.refresh{background:#24170f;border:1.5px solid #ffc21c;color:#ffc21c}
+</style></head><body>
 <h1>Dash Diner Admin</h1>
-<div id="lock"><p class="note">Enter PIN to manage menu and prices.</p>
-<input id="pin" type="password" inputmode="numeric" placeholder="PIN">
+<div id="lock"><p class="note">Enter PIN to manage orders, menu and prices.</p>
+<input id="pin" type="password" inputmode="numeric" placeholder="PIN" onkeydown="if(event.key=='Enter')unlock()">
 <button onclick="unlock()">Unlock</button></div>
+
 <div id="panel" style="display:none">
+<h2>Live <span>Orders</span></h2>
+<p class="note">New orders appear here automatically. Change the status and the customer sees the same live status in My Orders on the website.</p>
+<div class="counts" id="counts"></div>
+<button class="refresh" onclick="renderOrders()">Refresh Orders</button>
+<div id="orders"></div>
+
+<h2>Menu <span>Manager</span></h2>
 <p class="note">Demo admin panel. In the live website, menu items, prices, deals and photos are edited from here and saved for all customers.</p>
 <input placeholder="Item name"><input placeholder="Price (Rs)"><button onclick="alert('Saved (demo)')">Save Item</button>
 </div>
-<script>function unlock(){if(document.getElementById('pin').value=='1234'){document.getElementById('lock').style.display='none';document.getElementById('panel').style.display='block'}else alert('Wrong PIN')}</script>
+
+<script>
+const STATUSES=["Pending","Approved","Processing","Delivered"];
+const $=id=>document.getElementById(id);
+const money=n=>"Rs "+Number(n||0).toLocaleString();
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function loadOrders(){try{return JSON.parse(localStorage.getItem("dash_orders")||"[]")}catch(e){return[]}}
+function unlock(){if($('pin').value=='1234'){$('lock').style.display='none';$('panel').style.display='block';renderOrders();setInterval(renderOrders,3000)}else alert('Wrong PIN')}
+function setStatus(id,status){
+  const orders=loadOrders(),o=orders.find(x=>x.id===id);
+  if(!o)return;o.status=status;
+  localStorage.setItem("dash_orders",JSON.stringify(orders));
+  renderOrders();
+}
+function renderOrders(){
+  if($('panel').style.display=='none')return;
+  const orders=loadOrders();
+  $('counts').innerHTML=STATUSES.map(st=>`<span>${st}: ${orders.filter(o=>o.status===st).length}</span>`).join('')
+    +`<span>Total: ${orders.length}</span>`;
+  if(!orders.length){$('orders').innerHTML='<div class="empty"><b>No orders yet</b><br>When a customer places an order on the website, it will appear here.</div>';return}
+  $('orders').innerHTML=orders.map(o=>`<div class="ocard">
+    <div class="oh"><div><div class="oid">Order ${esc(o.id)}</div><div class="otime">${new Date(o.time).toLocaleString()}</div></div>
+    <span class="pill ${esc(o.status)}">${esc(o.status)}</span></div>
+    <div class="oi">${o.items.map(i=>`${i.qty} x ${esc(i.name)}${i.price?' — '+money(i.price*i.qty):' (Ask Price)'}`).join('<br>')}
+    <br><b>Customer:</b> ${esc(o.name)}<br><b>Mobile:</b> ${esc(o.phone)}<br><b>Address:</b> ${esc(o.address)}
+    ${o.location?'<br><a href="'+esc(o.location)+'" target="_blank" rel="noopener">Open live location on Google Maps</a>':''}</div>
+    <div class="ot"><span>Total</span><span>${money(o.total)}</span></div>
+    <div class="sbtns">${STATUSES.map(st=>`<button class="${o.status===st?'on-'+st:''}" onclick="setStatus('${esc(o.id)}','${st}')">${st}</button>`).join('')}</div>
+    <div class="cbtns"><a class="call" href="tel:${esc(o.phone.replace(/[^+\d]/g,''))}">Call Customer</a>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/${esc(o.phone.replace(/\D/g,'').replace(/^0/,'92'))}?text=${encodeURIComponent('Assalam o Alaikum '+o.name+', your Dash Diner order '+o.id+' status is: '+o.status)}">WhatsApp Customer</a></div>
+  </div>`).join('');
+}
+window.addEventListener('storage',e=>{if(e.key=='dash_orders')renderOrders()});
+</script>
 </body></html>
