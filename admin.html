@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dash Diner — Admin</title>
+<style>body{font-family:system-ui;background:#120b08;color:#fff6e8;max-width:560px;margin:0 auto;padding:24px}
+input,button{width:100%;padding:14px;border-radius:12px;border:1px solid #4a3421;margin:8px 0;font-size:16px;background:#1f150f;color:#fff6e8}
+button{background:#e6392b;color:#fff;font-weight:800;border:0;cursor:pointer}
+h1{font-size:26px}.note{color:#cbb99f;line-height:1.5}</style></head><body>
+<h1>Dash Diner Admin</h1>
+<div id="lock"><p class="note">Enter PIN to manage menu and prices.</p>
+<input id="pin" type="password" inputmode="numeric" placeholder="PIN">
+<button onclick="unlock()">Unlock</button></div>
+<div id="panel" style="display:none">
+<p class="note">Demo admin panel. In the live website, menu items, prices, deals and photos are edited from here and saved for all customers.</p>
+<input placeholder="Item name"><input placeholder="Price (Rs)"><button onclick="alert('Saved (demo)')">Save Item</button>
+</div>
+<script>function unlock(){if(document.getElementById('pin').value=='1234'){document.getElementById('lock').style.display='none';document.getElementById('panel').style.display='block'}else alert('Wrong PIN')}</script>
+</body></html>

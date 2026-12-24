@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dash Diner — Fast Food & Ice Cream, Sargodha</title>
+<style>
+:root{--bg:#120b08;--card:#1f150f;--red:#e6392b;--yel:#ffc21c;--cream:#fff6e8;--mut:#cbb99f;--green:#25d366}
+*{box-sizing:border-box;margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif}body{background:var(--bg);color:var(--cream);max-width:560px;margin:0 auto;padding-bottom:92px}
+a{color:inherit;text-decoration:none}
+.demo{background:var(--yel);color:#1a1206;text-align:center;font-weight:800;padding:10px;font-size:17px;letter-spacing:.5px;position:sticky;top:0;z-index:20}
+.create{display:block;background:var(--green);color:#062b16;text-align:center;font-weight:800;padding:12px;font-size:16px}
+.hero{position:relative}.hero img{width:100%;height:320px;object-fit:cover;display:block;filter:brightness(.62)}
+.hero .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.logo{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd94d,#e6392b);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;color:#fff;border:3px solid var(--yel);margin-bottom:12px}
+h1{font-size:42px;line-height:1;text-transform:uppercase}h1 span{color:var(--yel)}
+.tag{color:var(--yel);font-weight:700;margin-top:6px}.sub{color:#f3e4c8;margin-top:6px;font-size:15px}
+.badges{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.badge{background:rgba(0,0,0,.55);border:1px solid var(--yel);color:var(--yel);padding:6px 11px;border-radius:20px;font-size:13px;font-weight:700}
+.sec{padding:24px 18px 6px}.sec h2{font-size:25px;text-transform:uppercase}.sec h2 span{color:var(--red)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 4px}.cat{flex:0 0 auto;background:var(--card);border:1px solid #4a3421;padding:9px 15px;border-radius:22px;font-weight:700;font-size:14px;cursor:pointer}.cat.on{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:16px 18px}
+.item{background:var(--card);border:1px solid #3a2817;border-radius:16px;overflow:hidden}
+.item img{width:100%;height:118px;object-fit:cover;display:block}
+.item .b{padding:11px}.item h3{font-size:16px;line-height:1.2}.item p{color:var(--mut);font-size:12.5px;margin:5px 0 9px;line-height:1.35;min-height:34px}
+.row{display:flex;justify-content:space-between;align-items:center}.price{color:var(--yel);font-weight:900;font-size:17px}
+.add{background:var(--red);color:#fff;border:0;border-radius:10px;padding:8px 13px;font-weight:800;cursor:pointer;font-size:14px}
+.deal{margin:14px 18px;background:linear-gradient(135deg,#3a0d08,#6e150c);border:1.5px solid var(--yel);border-radius:18px;padding:19px}
+.deal h3{font-size:23px;text-transform:uppercase;color:var(--yel)}.deal p{color:#f3e4c8;margin:8px 0;line-height:1.45;font-size:14.5px}
+.deal .price{font-size:27px}
+.info{margin:16px 18px;background:var(--card);border:1px solid #3a2817;border-radius:16px;padding:18px;line-height:1.55;font-size:15px}
+.info b{color:var(--yel)}
+.bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:#1c110a;border-top:1px solid #4a3421;padding:12px 16px;display:flex;gap:10px;z-index:15}
+.bar button{flex:1;border:0;border-radius:13px;padding:15px;font-weight:900;font-size:16px;cursor:pointer}
+#orderBtn{background:var(--green);color:#062b16}#callBtn{background:var(--yel);color:#241703;flex:0 0 118px}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:13px 18px;border-radius:13px;font-weight:800;display:none;z-index:30;box-shadow:0 8px 30px rgba(0,0,0,.5);text-align:center;max-width:90%}
+footer{text-align:center;color:var(--mut);padding:26px 18px 8px;font-size:13px;line-height:1.6}
+</style></head><body>
+<div class="demo">Demo Website</div>
+<a class="create" href="https://wa.me/923114033546?text=Assalam%20o%20Alaikum%2C%20mujhe%20apne%20business%20ke%20liye%20website%20banwani%20hai">Create Your Website — 0311 4033546</a>
+<div class="hero">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000&q=80&auto=format&fit=crop" alt="Dash Diner burger">
+<div class="ov"><div class="logo">DD</div>
+<h1>Dash <span>Diner</span></h1>
+<div class="tag">Your Shortcut to Happy</div>
+<div class="sub">Fast Food &amp; Ice Cream — Fresh • Hot • Delicious<br>Zinger | Shawarma | Paratha Roll | Wraps | Hot Wings<br>Ice Cream, Kulfi &amp; Shakes</div>
+<div class="badges"><span class="badge">Dine In</span><span class="badge">Take Away</span><span class="badge">Fast Delivery</span></div>
+</div></div>
+
+<div class="sec"><h2>Our <span>Deals</span></h2></div>
+<div class="deal"><h3>The Dash Grand Feast</h3>
+<p>1 Zinger Burger, 1 Zinger Shawarma, 1 Zinger Paratha, 1 Chicken Burger, 1 Chicken Shawarma, 1 Chicken Paratha, 6 Wings, 1 Fries and 1.5 Litre Next Cola. Serves 4–6 people.</p>
+<div class="row"><span class="price">Rs 1,899</span><button class="add" onclick="addItem('The Dash Grand Feast',1899)">Add +</button></div></div>
+<div class="deal"><h3>Dash Diner Ultimate Feast</h3>
+<p>1 Chicken Burger, 1 Chicken Shawarma, 1 Chicken Paratha and 1 Litre Next Cola. Ek deal, sab best meal!</p>
+<div class="row"><span class="price">Rs 650</span><button class="add" onclick="addItem('Dash Diner Ultimate Feast',650)">Add +</button></div></div>
+
+<div class="sec"><h2>Our <span>Menu</span></h2></div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+
+<div class="sec"><h2>Visit <span>Us</span></h2></div>
+<div class="info">
+<b>Address:</b> Sui Gas Office Road, Abdullah Center, Near Tahli Chowk, New Satellite Town, Sargodha<br>
+<b>Order / WhatsApp:</b> 0319 1714781<br>
+<b>Instagram:</b> @dashdiner781<br>
+<b>Services:</b> Dine In, Take Away, Fast Delivery
+</div>
+<footer>Dash Diner — Fast Food &amp; Ice Cream<br>Your Shortcut to Happy</footer>
+
+<div id="toast"></div>
+<div class="bar">
+<button id="callBtn" onclick="location.href='tel:+923191714781'">Call Now</button>
+<button id="orderBtn" onclick="order()">Order on WhatsApp <span id="cartN"></span></button>
+</div>
+<script>
+const IMG={
+burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80&auto=format&fit=crop",
+burger2:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80&auto=format&fit=crop",
+wrap:"https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80&auto=format&fit=crop",
+shawarma:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600&q=80&auto=format&fit=crop",
+fries:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&q=80&auto=format&fit=crop",
+wings:"https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=600&q=80&auto=format&fit=crop",
+ice:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80&auto=format&fit=crop",
+shake:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&q=80&auto=format&fit=crop",
+drink:"https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=600&q=80&auto=format&fit=crop"};
+const MENU=[
+["Burgers","Dash Diner Special Burger","Crispy zinger fillet, juicy chicken, signature sauces, black olives & jalapeños in a fresh premium bun.",450,"burger"],
+["Burgers","Zinger Burger","Crispy fried zinger fillet with fresh salad and creamy sauce.",null,"burger2"],
+["Burgers","Chicken Burger","Juicy chicken patty, fresh lettuce and house sauce in a soft bun.",null,"burger"],
+["Wraps & Rolls","Dash Diner Special Wrap","Crispy zinger fillet & crushed chicken, black olives, jalapeños and signature sauces, wrapped to perfection.",550,"wrap"],
+["Wraps & Rolls","BBQ Wrap","Smoky BBQ chicken, fresh veggies and creamy sauce, perfectly wrapped.",380,"wrap"],
+["Wraps & Rolls","Zinger Shawarma","Crispy zinger strips with garlic sauce in a soft wrap.",null,"shawarma"],
+["Wraps & Rolls","Chicken Shawarma","Tender chicken shawarma with fresh salad and garlic sauce.",null,"shawarma"],
+["Wraps & Rolls","Zinger Paratha Roll","Crispy zinger wrapped in a flaky paratha with sauces.",null,"wrap"],
+["Wraps & Rolls","Chicken Paratha Roll","Juicy chicken wrapped in a flaky paratha with sauces.",null,"wrap"],
+["Sides","Baby Fries","Crispy, golden and irresistible — small in size, big on taste.",100,"fries"],
+["Sides","Hot Wings (6 Pcs)","Crispy hot wings tossed in fiery sauce.",null,"wings"],
+["Ice Cream & Shakes","Chocolate Brownie Ice Cream (2 Scoops)","Rich chocolate ice cream loaded with fudgy brownie chunks.",250,"ice"],
+["Ice Cream & Shakes","Chocolate Brownie Ice Cream (3 Scoops)","Rich chocolate ice cream loaded with fudgy brownie chunks.",360,"ice"],
+["Ice Cream & Shakes","Chocolate Brownie Ice Cream (4 Scoops)","Rich chocolate ice cream loaded with fudgy brownie chunks.",480,"ice"],
+["Ice Cream & Shakes","Kulfi & Shakes","Creamy kulfi and thick shakes — ask for today's flavours.",null,"shake"],
+["Drinks","Mint Margarita","Fresh, cool and absolutely refreshing.",200,"drink"],
+["Drinks","Blueberry Margarita","Cool, fruity and irresistible blueberry bliss.",250,"drink"],
+["Drinks","Lemonade Margarita","Zesty, fresh, pure bliss — citrusy, cool and refreshing.",200,"drink"]];
+let cart=[],cur="All";
+const cats=["All",...new Set(MENU.map(m=>m[0]))];
+document.getElementById('cats').innerHTML=cats.map(c=>`<div class="cat ${c==cur?'on':''}" onclick="setCat('${c}')">${c}</div>`).join('');
+function setCat(c){cur=c;document.querySelectorAll('.cat').forEach(e=>e.classList.toggle('on',e.textContent==c));render()}
+function render(){document.getElementById('grid').innerHTML=MENU.filter(m=>cur=="All"||m[0]==cur).map(m=>`
+<div class="item"><img src="${IMG[m[4]]}" alt="${m[1]}" loading="lazy"><div class="b"><h3>${m[1]}</h3><p>${m[2]}</p>
+<div class="row"><span class="price">${m[3]?'Rs '+m[3].toLocaleString():'Ask Price'}</span>
+<button class="add" onclick="addItem('${m[1].replace(/'/g,"")}',${m[3]||0})">Add +</button></div></div></div>`).join('')}
+render();
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
+function addItem(n,p){cart.push([n,p]);document.getElementById('cartN').textContent='('+cart.length+')';toast(n+' added to your order')}
+function order(){
+ if(!cart.length){toast('This is a demo website — please add an item first');return}
+ let total=cart.reduce((s,i)=>s+i[1],0);
+ let lines=cart.map(i=>'- '+i[0]+(i[1]?' — Rs '+i[1]:'')).join('\n');
+ let msg='Assalam o Alaikum Dash Diner, I want to order:\n'+lines+(total?'\nTotal: Rs '+total.toLocaleString():'');
+ toast('This is a demo website — opening WhatsApp order');
+ setTimeout(()=>location.href='https://wa.me/923191714781?text='+encodeURIComponent(msg),700)}
+</script></body></html>
